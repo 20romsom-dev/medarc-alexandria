@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل المشروع | ميدأرك الإسكندرية ٢٠٢٥</title>
+  <meta name="description" content="تفاصيل كاملة للمشروع والوحدة العقارية: المساحات، المواصفات المعمارية، الأسعار المبدئية، وخيارات حجز المعاينة.">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/medarc-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="atelier-air-canvas" aria-hidden="true"></canvas>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-topbar">
+        <div class="container header-topbar__inner">
+          <span>ميدأرك للعقارات والتصميم المعماري · الإسكندرية ٢٠٢٥ — كفر عبده وسان ستيفانو</span>
+          <span>السبت – الخميس · ١٠:٠٠ ص – ٨:٠٠ م · +20 3 546 2025</span>
+        </div>
+      </div>
+      <div class="container header-main">
+        <a class="brand-link" href="index.html" aria-label="الرئيسية — ميدأرك الإسكندرية">
+          <img src="assets/brand/medarc-logo.svg" alt="شعار ميدأرك للعقارات والتصميم المعماري">
+        </a>
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-primary">
+            <li><a class="nav-link" href="index.html">الرئيسية</a></li>
+            <li>
+              <a class="nav-link" href="properties-sale.html">العقارات ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="properties-sale.html"><span>عقارات للبيع</span><span class="edition-note">SALE</span></a></li>
+                <li><a href="properties-rent.html"><span>عقارات للإيجار</span><span class="edition-note">RENT</span></a></li>
+                <li><a href="alexandria-2025.html"><span>خريطة الإسكندرية ٢٠٢٥</span><span class="edition-note">GUIDE</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="nav-link" href="architecture.html">الأتيليه المعماري ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="architecture.html"><span>التصميم المعماري والإنشائي</span><span class="edition-note">ARCH</span></a></li>
+                <li><a href="interior-design.html"><span>التصميم الداخلي والديكور</span><span class="edition-note">INTERIOR</span></a></li>
+                <li><a href="templates.html"><span>قوالب المشاريع (أسعار مبدئية)</span><span class="edition-note">TEMPLATES</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="nav-link is-active" href="projects.html">المشاريع ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="projects.html"><span>معرض المشاريع ٢٠٢٥</span><span class="edition-note">PORTFOLIO</span></a></li>
+                <li><a href="project-detail.html"><span>مشروع ستانلي المميز</span><span class="edition-note">PLATE 01</span></a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="services.html">خدماتنا</a></li>
+            <li>
+              <a class="nav-link" href="about.html">عن ميدأرك ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="about.html"><span>قصة الأتيليه ورؤيتنا</span><span class="edition-note">STUDIO</span></a></li>
+                <li><a href="testimonials.html"><span>آراء العملاء</span><span class="edition-note">REVIEWS</span></a></li>
+                <li><a href="journal.html"><span>المجلة المعمارية</span><span class="edition-note">JOURNAL</span></a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </nav>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <a class="btn btn--sm btn--ink" href="contact.html">احجز استشارة</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">القائمة ☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:var(--font-display);font-size:1.35rem;">ميدأرك الإسكندرية</strong>
+          <button type="button" id="drawer-close" class="btn btn--sm">إغلاق</button>
+        </div>
+        <ul class="mobile-drawer__list">
+          <li><a href="index.html"><span>الرئيسية</span><span class="edition-note">01</span></a></li>
+          <li><a href="about.html"><span>عن ميدأرك</span><span class="edition-note">02</span></a></li>
+          <li><a href="properties-sale.html"><span>عقارات للبيع</span><span class="edition-note">03</span></a></li>
+          <li><a href="properties-rent.html"><span>عقارات للإيجار</span><span class="edition-note">04</span></a></li>
+          <li><a href="architecture.html"><span>التصميم المعماري</span><span class="edition-note">05</span></a></li>
+          <li><a href="interior-design.html"><span>التصميم الداخلي</span><span class="edition-note">06</span></a></li>
+          <li><a href="templates.html"><span>قوالب المشاريع (أسعار مبدئية)</span><span class="edition-note">07</span></a></li>
+          <li><a href="projects.html"><span>معرض المشاريع</span><span class="edition-note">08</span></a></li>
+          <li><a href="project-detail.html"><span>تفاصيل المشروع</span><span class="edition-note">09</span></a></li>
+          <li><a href="alexandria-2025.html"><span>خريطة الإسكندرية ٢٠٢٥</span><span class="edition-note">10</span></a></li>
+          <li><a href="services.html"><span>خدماتنا المتكاملة</span><span class="edition-note">11</span></a></li>
+          <li><a href="testimonials.html"><span>آراء العملاء</span><span class="edition-note">12</span></a></li>
+          <li><a href="journal.html"><span>المجلة المعمارية</span><span class="edition-note">13</span></a></li>
+          <li><a href="contact.html"><span>تواصل معنا وحجز استشارة</span><span class="edition-note">14</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="main-content">
+      
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="projects.html">المشاريع</a> / <span id="detail-crumb">تفاصيل المشروع</span></nav>
+        <span class="wall-label"><strong>PROJECT DOSSIER</strong> · ALEXANDRIA 2025</span>
+        <h1 id="detail-h1" style="margin-top:0.5rem;">أبراج ستانلي المتوسطية — جناح بحري بانورامي</h1>
+      </div>
+    </section>
+    <section class="section section--paper">
+      <div id="project-detail-mount" class="container"></div>
+    </section>
+    </main>
+
+    <dialog id="quickview-dialog" class="atelier-dialog" aria-label="معاينة سريعة للوحدة">
+      <div class="dialog-inner"></div>
+    </dialog>
+    <dialog id="article-dialog" class="atelier-dialog" aria-label="قراءة المقال المعماري">
+      <div class="dialog-inner"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>ميدأرك — MEDARC</h3>
+            <p style="font-size:0.92rem;max-width:34ch;">دار سكندرية للعقارات والتصميم المعماري والداخلي. نجمع بين الوساطة العقارية المختارة (بيع وإيجار) والأتيليه الهندسي المتكامل في الإسكندرية عام ٢٠٢٥.</p>
+            <p class="edition-note" style="color:oklch(78% 0.012 76);">المقر الرئيسي: ١٨ شارع أحمد شوقي، كفر عبده، الإسكندرية<br>صالة المبيعات: كورنيش سان ستيفانو · مصر</p>
+          </div>
+          <div>
+            <h4>العقارات والأحياء</h4>
+            <ul class="footer-links">
+              <li><a href="properties-sale.html">عقارات للبيع في الإسكندرية</a></li>
+              <li><a href="properties-rent.html">عقارات للإيجار الشهري والسنوي</a></li>
+              <li><a href="alexandria-2025.html">خريطة أحياء الإسكندرية ٢٠٢٥</a></li>
+              <li><a href="projects.html">معرض المشاريع المختارة</a></li>
+              <li><a href="project-detail.html">تفاصيل مشروع ستانلي</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>الأتيليه المعماري</h4>
+            <ul class="footer-links">
+              <li><a href="architecture.html">التصميم المعماري والإنشائي</a></li>
+              <li><a href="interior-design.html">التصميم الداخلي والديكور</a></li>
+              <li><a href="templates.html">قوالب مشاريع بأسعار مبدئية</a></li>
+              <li><a href="services.html">خدماتنا الهندسية والعقارية</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>عن الدار والتواصل</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">عن ميدأرك الإسكندرية</a></li>
+              <li><a href="testimonials.html">آراء وشهادات العملاء</a></li>
+              <li><a href="journal.html">المجلة المعمارية ٢٠٢٥</a></li>
+              <li><a href="contact.html">احجز استشارة خاصة</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© ٢٠٢٥ ميدأرك للعقارات والتصميم المعماري — الإسكندرية، مصر. جميع الحقوق محفوظة.</span>
+          <span>جميع الأسعار المعلنة مبدئية استرشادية قابلة للتحديث لحين التعاقد الرسمي.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

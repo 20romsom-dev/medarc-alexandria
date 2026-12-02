@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" fill="none" role="img" aria-label="MedArc Alexandria Coastal Villa Architectural Elevation Plate">
+  <rect width="1200" height="540" fill="#f7f4ee"/>
+  <rect x="20" y="20" width="1160" height="500" stroke="#c8bfb3" stroke-width="1"/>
+  <rect x="32" y="32" width="1136" height="476" stroke="#29211b" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <!-- Architectural Grid & Datum Lines -->
+  <g stroke="#d6cfc4" stroke-width="0.7">
+    <line x1="60" y1="430" x2="1140" y2="430" stroke="#29211b" stroke-width="1.4"/>
+    <line x1="60" y1="310" x2="1140" y2="310" stroke-dasharray="6 6"/>
+    <line x1="60" y1="190" x2="1140" y2="190" stroke-dasharray="6 6"/>
+    <line x1="200" y1="70" x2="200" y2="450" stroke-dasharray="3 5"/>
+    <line x1="450" y1="70" x2="450" y2="450" stroke-dasharray="3 5"/>
+    <line x1="750" y1="70" x2="750" y2="450" stroke-dasharray="3 5"/>
+    <line x1="1000" y1="70" x2="1000" y2="450" stroke-dasharray="3 5"/>
+  </g>
+  <!-- Main Villa Elevation -->
+  <g stroke="#29211b" stroke-width="1.5">
+    <!-- Ground Floor Colonnade -->
+    <rect x="160" y="310" width="880" height="120" fill="#efeae0"/>
+    <!-- Upper Cantilevered Volume -->
+    <rect x="220" y="190" width="660" height="120" fill="#f7f4ee"/>
+    <!-- Penthouse Pavilion -->
+    <rect x="380" y="110" width="340" height="80" fill="#f7f4ee"/>
+    <!-- Mediterranean Arches Ground Floor -->
+    <path d="M210 430V355C210 335 225 322 245 322C265 322 280 335 280 355V430" fill="#f7f4ee"/>
+    <path d="M310 430V355C310 335 325 322 345 322C365 322 380 335 380 355V430" fill="#f7f4ee"/>
+    <path d="M410 430V355C410 335 425 322 445 322C465 322 480 335 480 355V430" fill="#f7f4ee"/>
+    <path d="M510 430V355C510 335 525 322 545 322C565 322 580 335 580 355V430" fill="#f7f4ee"/>
+    <path d="M610 430V355C610 335 625 322 645 322C665 322 680 335 680 355V430" fill="#f7f4ee"/>
+    <path d="M710 430V355C710 335 725 322 745 322C765 322 780 335 780 355V430" fill="#f7f4ee"/>
+    <!-- Upper Floor Glazing Louvers -->
+    <rect x="250" y="212" width="180" height="98" stroke="#3c5a7a" stroke-width="1.2"/>
+    <rect x="460" y="212" width="220" height="98" stroke="#3c5a7a" stroke-width="1.2"/>
+    <rect x="710" y="212" width="140" height="98" stroke="#3c5a7a" stroke-width="1.2"/>
+    <!-- Pergola & Sea Terrace -->
+    <line x1="880" y1="205" x2="1040" y2="205" stroke="#3c5a7a" stroke-width="1.5"/>
+    <line x1="1010" y1="205" x2="1010" y2="310" stroke="#3c5a7a" stroke-width="1.2"/>
+    <line x1="945" y1="205" x2="945" y2="310" stroke="#3c5a7a" stroke-width="1.2"/>
+    <!-- Penthouse Glazing -->
+    <rect x="410" y="128" width="280" height="62" stroke="#3c5a7a" stroke-width="1.2"/>
+  </g>
+  <!-- Dimension Callouts -->
+  <g fill="#5e554c" font-family="monospace" font-size="11">
+    <text x="64" y="108">+11.40m ROOF</text>
+    <text x="64" y="186">+7.80m LEVEL 02</text>
+    <text x="64" y="306">+3.90m LEVEL 01</text>
+    <text x="64" y="424">±0.00m SEA DATUM</text>
+    <text x="64" y="486">PLATE NO. MA-2025-ELV-01  |  MEDARC STUDIO ALEXANDRIA  |  SCALE 1:100</text>
+    <text x="920" y="486" fill="#3c5a7a">SOUTH-NORTH ELEVATION</text>
+  </g>
+</svg>

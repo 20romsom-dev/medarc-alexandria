@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="MedArc Emblem">
+  <rect x="2" y="2" width="60" height="60" fill="#f7f4ee" stroke="#29211b" stroke-width="1.5"/>
+  <rect x="8" y="8" width="48" height="48" stroke="#c8bfb3" stroke-width="1"/>
+  <path d="M18 50V31C18 23.268 24.268 17 32 17C39.732 17 46 23.268 46 31V50" stroke="#29211b" stroke-width="2"/>
+  <path d="M24 50V32C24 27.582 27.582 24 32 24C36.418 24 40 27.582 40 32V50" stroke="#3c5a7a" stroke-width="1.5"/>
+  <line x1="13" y1="50" x2="51" y2="50" stroke="#29211b" stroke-width="2"/>
+  <circle cx="32" cy="32" r="2.5" fill="#3c5a7a"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none" role="img" aria-label="MedArc Real Estate &amp; Architectural Design">
+  <g stroke="#29211b" stroke-width="1.5" stroke-linecap="square">
+    <!-- Outer architectural drafting frame -->
+    <rect x="4" y="6" width="52" height="52" fill="#f7f4ee" stroke="#c8bfb3" stroke-width="1"/>
+    <rect x="9" y="11" width="42" height="42" stroke="#29211b" stroke-width="1"/>
+    <!-- Mediterranean arch + columns -->
+    <path d="M18 47V31C18 24.373 23.373 19 30 19C36.627 19 42 24.373 42 31V47" stroke="#29211b" stroke-width="1.6"/>
+    <!-- Inner slate compass & horizon line -->
+    <path d="M23 47V32C23 28.134 26.134 25 30 25C33.866 25 37 28.134 37 32V47" stroke="#3c5a7a" stroke-width="1.2"/>
+    <line x1="14" y1="47" x2="46" y2="47" stroke="#29211b" stroke-width="1.5"/>
+    <line x1="30" y1="13" x2="30" y2="19" stroke="#3c5a7a" stroke-width="1.2"/>
+    <circle cx="30" cy="32" r="2" fill="#3c5a7a" stroke="none"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="70" y="31" font-family="Georgia, serif" font-size="22" font-weight="400" letter-spacing="4" fill="#29211b">MEDARC</text>
+  <line x1="70" y1="38" x2="262" y2="38" stroke="#c8bfb3" stroke-width="0.9"/>
+  <text x="70" y="52" font-family="sans-serif" font-size="10.5" letter-spacing="1.6" fill="#5e554c">ALEXANDRIA · EST. 2025 · ARCHITECTURE</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "medarc-alexandria",
+  "version": "1.0.0",
+  "description": "MedArc Real Estate & Architectural Design — Alexandria 2025 (14-Page Luxury Architectural Website built with Hallmark Atelier, Frontend Design, UI UX Pro Max, Canvas Design, Writing Plans & TDD)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/medarc.test.mjs",
+    "serve": "npx -y serve . -l 4173"
+  },
+  "license": "MIT"
+}

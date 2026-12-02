@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا وحجز استشارة | ميدأرك الإسكندرية ٢٠٢٥</title>
+  <meta name="description" content="احجز موعد استشارة معمارية أو معاينة عقارية في مقر ميدأرك بكفر عبده أو صالة سان ستيفانو بالإسكندرية.">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/medarc-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="atelier-air-canvas" aria-hidden="true"></canvas>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-topbar">
+        <div class="container header-topbar__inner">
+          <span>ميدأرك للعقارات والتصميم المعماري · الإسكندرية ٢٠٢٥ — كفر عبده وسان ستيفانو</span>
+          <span>السبت – الخميس · ١٠:٠٠ ص – ٨:٠٠ م · +20 3 546 2025</span>
+        </div>
+      </div>
+      <div class="container header-main">
+        <a class="brand-link" href="index.html" aria-label="الرئيسية — ميدأرك الإسكندرية">
+          <img src="assets/brand/medarc-logo.svg" alt="شعار ميدأرك للعقارات والتصميم المعماري">
+        </a>
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-primary">
+            <li><a class="nav-link" href="index.html">الرئيسية</a></li>
+            <li>
+              <a class="nav-link" href="properties-sale.html">العقارات ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="properties-sale.html"><span>عقارات للبيع</span><span class="edition-note">SALE</span></a></li>
+                <li><a href="properties-rent.html"><span>عقارات للإيجار</span><span class="edition-note">RENT</span></a></li>
+                <li><a href="alexandria-2025.html"><span>خريطة الإسكندرية ٢٠٢٥</span><span class="edition-note">GUIDE</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="nav-link" href="architecture.html">الأتيليه المعماري ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="architecture.html"><span>التصميم المعماري والإنشائي</span><span class="edition-note">ARCH</span></a></li>
+                <li><a href="interior-design.html"><span>التصميم الداخلي والديكور</span><span class="edition-note">INTERIOR</span></a></li>
+                <li><a href="templates.html"><span>قوالب المشاريع (أسعار مبدئية)</span><span class="edition-note">TEMPLATES</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="nav-link" href="projects.html">المشاريع ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="projects.html"><span>معرض المشاريع ٢٠٢٥</span><span class="edition-note">PORTFOLIO</span></a></li>
+                <li><a href="project-detail.html"><span>مشروع ستانلي المميز</span><span class="edition-note">PLATE 01</span></a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="services.html">خدماتنا</a></li>
+            <li>
+              <a class="nav-link" href="about.html">عن ميدأرك ▾</a>
+              <ul class="nav-dropdown">
+                <li><a href="about.html"><span>قصة الأتيليه ورؤيتنا</span><span class="edition-note">STUDIO</span></a></li>
+                <li><a href="testimonials.html"><span>آراء العملاء</span><span class="edition-note">REVIEWS</span></a></li>
+                <li><a href="journal.html"><span>المجلة المعمارية</span><span class="edition-note">JOURNAL</span></a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link is-active" href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </nav>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <a class="btn btn--sm btn--ink" href="contact.html">احجز استشارة</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">القائمة ☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:var(--font-display);font-size:1.35rem;">ميدأرك الإسكندرية</strong>
+          <button type="button" id="drawer-close" class="btn btn--sm">إغلاق</button>
+        </div>
+        <ul class="mobile-drawer__list">
+          <li><a href="index.html"><span>الرئيسية</span><span class="edition-note">01</span></a></li>
+          <li><a href="about.html"><span>عن ميدأرك</span><span class="edition-note">02</span></a></li>
+          <li><a href="properties-sale.html"><span>عقارات للبيع</span><span class="edition-note">03</span></a></li>
+          <li><a href="properties-rent.html"><span>عقارات للإيجار</span><span class="edition-note">04</span></a></li>
+          <li><a href="architecture.html"><span>التصميم المعماري</span><span class="edition-note">05</span></a></li>
+          <li><a href="interior-design.html"><span>التصميم الداخلي</span><span class="edition-note">06</span></a></li>
+          <li><a href="templates.html"><span>قوالب المشاريع (أسعار مبدئية)</span><span class="edition-note">07</span></a></li>
+          <li><a href="projects.html"><span>معرض المشاريع</span><span class="edition-note">08</span></a></li>
+          <li><a href="project-detail.html"><span>تفاصيل المشروع</span><span class="edition-note">09</span></a></li>
+          <li><a href="alexandria-2025.html"><span>خريطة الإسكندرية ٢٠٢٥</span><span class="edition-note">10</span></a></li>
+          <li><a href="services.html"><span>خدماتنا المتكاملة</span><span class="edition-note">11</span></a></li>
+          <li><a href="testimonials.html"><span>آراء العملاء</span><span class="edition-note">12</span></a></li>
+          <li><a href="journal.html"><span>المجلة المعمارية</span><span class="edition-note">13</span></a></li>
+          <li><a href="contact.html"><span>تواصل معنا وحجز استشارة</span><span class="edition-note">14</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="main-content">
+      
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">الرئيسية</a> / <span>تواصل معنا</span></nav>
+        <span class="wall-label"><strong>BOOKING &amp; STUDIO</strong> · KAFR ABDO, ALEXANDRIA</span>
+        <h1 style="margin-top:0.5rem;">احجز استشارتك المعمارية أو معاينتك العقارية</h1>
+        <p class="lead">اختر اليوم والوقت المناسبين لزيارة أتيليه كفر عبده أو لتحديد معاينة ميدانية لأي وحدة أو قالب مشروع.</p>
+      </div>
+    </section>
+    <section class="section section--paper">
+      <div class="container grid-2" style="align-items:start;">
+        <form id="booking-form" class="stock stock--framed" novalidate>
+          <span class="wall-label"><strong>بطاقة حجز الأتيليه</strong> · LETTERPRESS CARD</span>
+          <h2 style="margin-top:0.5rem;">تأكيد موعد الاستشارة</h2>
+          <div style="display:grid;gap:1.1rem;margin-top:1.25rem;">
+            <div class="field">
+              <label for="bk-name">الاسم الكامل *</label>
+              <input id="bk-name" type="text" required placeholder="مثال: م. أحمد المنصوري">
+              <span class="field-error" data-err="name" aria-live="polite"></span>
+            </div>
+            <div class="grid-2" style="gap:1rem;">
+              <div class="field">
+                <label for="bk-phone">رقم الهاتف (مصر) *</label>
+                <input id="bk-phone" type="tel" required placeholder="01012345678">
+                <span class="field-error" data-err="phone" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="bk-email">البريد الإلكتروني (اختياري)</label>
+                <input id="bk-email" type="email" placeholder="name@example.com">
+                <span class="field-error" data-err="email" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-service">نوع الخدمة المطلوبة *</label>
+              <select id="bk-service" required>
+                <option value="">— اختر الخدمة —</option>
+                <option value="buy">شراء عقار في الإسكندرية</option>
+                <option value="rent">استئجار وحدة سكنية أو إدارية</option>
+                <option value="architectural-design">تصميم معماري وإنشائي</option>
+                <option value="interior-design">تصميم داخلي وتشطيب تسليم مفتاح</option>
+                <option value="template">طلب وتخصيص قالب مشروع جاهز</option>
+              </select>
+              <span class="field-error" data-err="service" aria-live="polite"></span>
+            </div>
+            <div>
+              <span class="wall-label" style="margin-bottom:0.5rem;">اختر اليوم المفضل</span>
+              <div class="chip-group">
+                <button type="button" class="chip-btn" data-day="السبت">السبت</button>
+                <button type="button" class="chip-btn" data-day="الأحد">الأحد</button>
+                <button type="button" class="chip-btn is-selected" data-day="الثلاثاء">الثلاثاء</button>
+                <button type="button" class="chip-btn" data-day="الأربعاء">الأربعاء</button>
+                <button type="button" class="chip-btn" data-day="الخميس">الخميس</button>
+              </div>
+            </div>
+            <div>
+              <span class="wall-label" style="margin-bottom:0.5rem;">اختر التوقيت</span>
+              <div class="chip-group">
+                <button type="button" class="chip-btn" data-time="11:00">١١:٠٠ ص</button>
+                <button type="button" class="chip-btn is-selected" data-time="14:00">٢:٠٠ م</button>
+                <button type="button" class="chip-btn" data-time="17:00">٥:٠٠ م</button>
+                <button type="button" class="chip-btn" data-time="19:00">٧:٠٠ م</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-notes">تفاصيل إضافية أو كود الوحدة</label>
+              <textarea id="bk-notes" rows="3" placeholder="اكتب الحي المفضل، المساحة، أو كود القالب..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--ink">تأكيد طلب الاستشارة</button>
+            <div id="booking-status" role="status" aria-live="polite" style="font-size:0.92rem;color:var(--color-accent);"></div>
+          </div>
+        </form>
+
+        <aside style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="stock">
+            <h3>مقارنا في الإسكندرية ٢٠٢٥</h3>
+            <p><strong>أتيليه التصميم الرئيسي:</strong> ١٨ شارع أحمد شوقي، كفر عبده، الإسكندرية.</p>
+            <p><strong>صالة المبيعات والإيجارات:</strong> كورنيش سان ستيفانو، الإسكندرية.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1rem;">
+              <button type="button" class="btn btn--sm" data-copy="+2035462025">نسخ الهاتف: 03-5462025</button>
+              <button type="button" class="btn btn--sm" data-copy="studio@medarc-alex.com">نسخ البريد الإلكتروني</button>
+            </div>
+          </div>
+          <div class="stock">
+            <h3>مواعيد استقبال الأتيليه</h3>
+            <table class="atelier-table">
+              <tbody>
+                <tr><th>السبت – الأربعاء</th><td>١٠:٠٠ صباحاً – ٨:٠٠ مساءً</td></tr>
+                <tr><th>الخميس</th><td>١٠:٠٠ صباحاً – ٦:٠٠ مساءً</td></tr>
+                <tr><th style="color:var(--color-muted);">الجمعة</th><td style="color:var(--color-muted);">معاينات خاصة بموعد مسبق فقط</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="stock">
+            <h3>أسئلة شائعة</h3>
+            <details class="atelier-faq" open>
+              <summary>هل الأسعار المعروضة على الموقع نهائية؟</summary>
+              <p>جميع الأسعار المنشورة هي أسعار مبدئية استرشادية لعام ٢٠٢٥ لحين المعاينة الهندسية وتحديد خطة السداد أو التخصيص المطلوب.</p>
+            </details>
+            <details class="atelier-faq">
+              <summary>هل يمكن تخصيص قوالب المشاريع لأرض بمساحة مختلفة؟</summary>
+              <p>نعم، يقوم فريقنا المعماري بتعديل أبعاد القالب وتوزيعه الداخلي ليتوافق تماماً مع أبعاد أرضك واشتراطات الحي بالإسكندرية.</p>
+            </details>
+            <details class="atelier-faq">
+              <summary>هل توفرون خدمة إدارة العقارات للمصريين بالخارج؟</summary>
+              <p>نعم، نقدم عقوداً كاملة لتمثيل الملاك بالخارج في الشراء والتشطيب والتأجير مع تقارير شهرية مصورة.</p>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </section>
+    </main>
+
+    <dialog id="quickview-dialog" class="atelier-dialog" aria-label="معاينة سريعة للوحدة">
+      <div class="dialog-inner"></div>
+    </dialog>
+    <dialog id="article-dialog" class="atelier-dialog" aria-label="قراءة المقال المعماري">
+      <div class="dialog-inner"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>ميدأرك — MEDARC</h3>
+            <p style="font-size:0.92rem;max-width:34ch;">دار سكندرية للعقارات والتصميم المعماري والداخلي. نجمع بين الوساطة العقارية المختارة (بيع وإيجار) والأتيليه الهندسي المتكامل في الإسكندرية عام ٢٠٢٥.</p>
+            <p class="edition-note" style="color:oklch(78% 0.012 76);">المقر الرئيسي: ١٨ شارع أحمد شوقي، كفر عبده، الإسكندرية<br>صالة المبيعات: كورنيش سان ستيفانو · مصر</p>
+          </div>
+          <div>
+            <h4>العقارات والأحياء</h4>
+            <ul class="footer-links">
+              <li><a href="properties-sale.html">عقارات للبيع في الإسكندرية</a></li>
+              <li><a href="properties-rent.html">عقارات للإيجار الشهري والسنوي</a></li>
+              <li><a href="alexandria-2025.html">خريطة أحياء الإسكندرية ٢٠٢٥</a></li>
+              <li><a href="projects.html">معرض المشاريع المختارة</a></li>
+              <li><a href="project-detail.html">تفاصيل مشروع ستانلي</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>الأتيليه المعماري</h4>
+            <ul class="footer-links">
+              <li><a href="architecture.html">التصميم المعماري والإنشائي</a></li>
+              <li><a href="interior-design.html">التصميم الداخلي والديكور</a></li>
+              <li><a href="templates.html">قوالب مشاريع بأسعار مبدئية</a></li>
+              <li><a href="services.html">خدماتنا الهندسية والعقارية</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>عن الدار والتواصل</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">عن ميدأرك الإسكندرية</a></li>
+              <li><a href="testimonials.html">آراء وشهادات العملاء</a></li>
+              <li><a href="journal.html">المجلة المعمارية ٢٠٢٥</a></li>
+              <li><a href="contact.html">احجز استشارة خاصة</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© ٢٠٢٥ ميدأرك للعقارات والتصميم المعماري — الإسكندرية، مصر. جميع الحقوق محفوظة.</span>
+          <span>جميع الأسعار المعلنة مبدئية استرشادية قابلة للتحديث لحين التعاقد الرسمي.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
