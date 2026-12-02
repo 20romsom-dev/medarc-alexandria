@@ -845,3 +845,337 @@ dialog.atelier-dialog::backdrop { background: var(--surface-backdrop); }
   .stat-item { border-left: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
   .ruled-row { grid-template-columns: 1fr; gap: var(--space-2xs); }
 }
+
+/* ==========================================================================
+   DYNAMIC INTERACTIONS: VIEW TRANSITIONS, CUSTOM POINTER, REACTIVE HOVER CARDS,
+   MARQUEE TICKER, BEFORE/AFTER SLIDER & SAVED COMPARISON DRAWER
+   ========================================================================== */
+
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: pageFadeOut 220ms var(--ease-in) both; }
+::view-transition-new(root) { animation: pageFadeIn 340ms var(--ease-out) both; }
+@keyframes pageFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Top Scroll Progress Spine */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2.5px;
+  background: var(--color-accent);
+  transform-origin: right center;
+  transform: scaleX(0);
+  z-index: 250;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+/* Custom Architectural Pointer (Desktop Fine Pointer Only) */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor { cursor: none; }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor summary,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [data-cursor] { cursor: none; }
+}
+
+.medarc-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.medarc-cursor.is-visible { opacity: 1; }
+
+.medarc-cursor__dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transform: translate(-50%, -50%);
+  transition: width var(--dur-short) var(--ease-out), height var(--dur-short) var(--ease-out), background-color var(--dur-short);
+}
+
+.medarc-cursor__ring {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ink);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width var(--dur-short) var(--ease-out),
+    height var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.medarc-cursor__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-paper);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity var(--dur-micro), transform var(--dur-short) var(--ease-out);
+  white-space: nowrap;
+}
+
+.medarc-cursor.is-hover .medarc-cursor__ring {
+  width: 52px;
+  height: 52px;
+  border-color: var(--color-accent);
+  background: oklch(41% 0.075 248 / 0.12);
+}
+
+.medarc-cursor.is-label .medarc-cursor__ring {
+  width: 76px;
+  height: 76px;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+.medarc-cursor.is-label .medarc-cursor__dot { opacity: 0; }
+.medarc-cursor.is-label .medarc-cursor__label { opacity: 1; transform: scale(1); }
+.medarc-cursor.is-down .medarc-cursor__ring { transform: translate(-50%, -50%) scale(0.88); }
+
+/* Reactive 3D Hover Cards + Pointer Specular Light + Dual-Image Morph */
+.prop-card,
+.stock,
+.testimonial-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.prop-card::after,
+.testimonial-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    oklch(99% 0.015 80 / 0.45),
+    transparent 60%
+  );
+  transition: opacity var(--dur-short) var(--ease-out);
+  z-index: 2;
+}
+
+.prop-card:hover::after,
+.testimonial-card:hover::after { opacity: 1; }
+
+.prop-card.is-tilting {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+  border-color: var(--color-ink);
+  box-shadow: 0 22px 46px -22px oklch(22% 0.03 52 / 0.34);
+}
+
+.prop-card__media { position: relative; }
+.prop-card__img-main,
+.prop-card__img-alt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 540ms var(--ease-out), transform 760ms var(--ease-out);
+}
+.prop-card__img-alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+}
+.prop-card:hover .prop-card__img-alt { opacity: 1; transform: scale(1.01); }
+.prop-card:hover .prop-card__img-main { transform: scale(1.04); }
+
+.prop-card__hover-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.65rem 0.9rem;
+  background: linear-gradient(to top, oklch(18% 0.024 52 / 0.88), transparent);
+  color: var(--color-paper);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+  z-index: 4;
+}
+.prop-card:hover .prop-card__hover-bar,
+.prop-card:focus-within .prop-card__hover-bar {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.pin-btn {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: var(--rule-hair) solid var(--color-card-edge);
+  background: var(--color-card-soft);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform var(--dur-micro), background-color var(--dur-short), color var(--dur-short);
+}
+.pin-btn:hover { transform: scale(1.1); background: var(--color-ink); color: var(--color-paper); }
+.pin-btn.is-pinned { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+/* Animated Architectural Marquee Strip */
+.arch-marquee {
+  overflow: hidden;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-card);
+  padding-block: 0.95rem;
+}
+.arch-marquee__track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: marqueeGlide 34s linear infinite;
+}
+.arch-marquee:hover .arch-marquee__track { animation-play-state: paused; }
+.arch-marquee__item {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+.arch-marquee__item::after {
+  content: "◇";
+  color: var(--color-accent);
+  font-size: 0.78rem;
+}
+@keyframes marqueeGlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* Interactive Before / After Architectural Slider */
+.compare-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-ink);
+  background: var(--color-paper-3);
+  user-select: none;
+  touch-action: none;
+}
+.compare-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: var(--color-paper);
+  z-index: 4;
+  transform: translateX(-50%);
+}
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: 2px solid var(--color-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-card);
+}
+.compare-tag {
+  position: absolute;
+  bottom: var(--space-sm);
+  padding: 0.3rem 0.75rem;
+  background: var(--color-card-soft);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  border: var(--rule-hair) solid var(--color-card-edge);
+  z-index: 3;
+}
+.compare-tag--before { right: var(--space-sm); }
+.compare-tag--after { left: var(--space-sm); }
+
+/* Floating Saved / Compare Button & Drawer */
+.saved-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.2rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short);
+}
+.saved-fab:hover { transform: translateY(-2px); background: var(--color-accent); border-color: var(--color-accent); }
+.saved-fab__count {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medarc-cursor { display: none !important; }
+  .arch-marquee__track { animation: none; }
+  .prop-card.is-tilting { transform: none; }
+}
+

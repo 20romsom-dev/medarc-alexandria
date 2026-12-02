@@ -204,6 +204,23 @@ const PAGES = [
       </div>
     </section>
 
+    <div class="arch-marquee" aria-label="أحياء ومجالات ميدأرك الإسكندرية ٢٠٢٥">
+      <div class="arch-marquee__track">
+        <span class="arch-marquee__item">كفر عبده · المقر الرئيسي</span>
+        <span class="arch-marquee__item">ستانلي · واجهات بحرية</span>
+        <span class="arch-marquee__item">سان ستيفانو · ريزيدنس ومعارض</span>
+        <span class="arch-marquee__item">سموحة · مقار إدارية</span>
+        <span class="arch-marquee__item">جليم · بنتهاوس بانوراما</span>
+        <span class="arch-marquee__item">رشدي · عمارة بوتيك</span>
+        <span class="arch-marquee__item">الساحل الشمالي · فلل شاطئية</span>
+        <span class="arch-marquee__item">قوالب معمارية بأسعار مبدئية ٢٠٢٥</span>
+        <span class="arch-marquee__item">كفر عبده · المقر الرئيسي</span>
+        <span class="arch-marquee__item">ستانلي · واجهات بحرية</span>
+        <span class="arch-marquee__item">سان ستيفانو · ريزيدنس ومعارض</span>
+        <span class="arch-marquee__item">سموحة · مقار إدارية</span>
+      </div>
+    </div>
+
     <section class="section section--paper" data-reveal>
       <div class="container">
         <div class="grid-2" style="align-items:start;">
@@ -374,6 +391,17 @@ const PAGES = [
           <li class="ruled-row"><span class="edition-note">03</span><strong>فحص هندسي وقانوني</strong><span>لا نعرض أي وحدة للبيع أو الإيجار قبل التأكد من أوراقها وسلامتها الإنشائية.</span><span class="edition-note">TRUST</span></li>
           <li class="ruled-row"><span class="edition-note">04</span><strong>جمال هادئ يدوم</strong><span>نبتعد عن الزخارف المؤقتة ونصمم فراغات تحافظ على قيمتها الجمالية والمالية.</span><span class="edition-note">TIMELESS</span></li>
         </ul>
+      </div>
+    </section>
+    <section class="section section--paper" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="wall-label"><strong>قيادات الأتيليه</strong> · STUDIO LEADERSHIP</span>
+            <h2 style="margin:0;">الفريق المعماري والعقاري في الإسكندرية ٢٠٢٥</h2>
+          </div>
+        </div>
+        <div id="team-grid" class="grid-4"></div>
       </div>
     </section>`,
   },
@@ -625,6 +653,25 @@ const PAGES = [
         </article>
       </div>
     </section>
+    <section class="section section--paper" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="wall-label"><strong>مقارنة تفاعلية</strong> · BEFORE &amp; AFTER ATELIER</span>
+            <h2 style="margin:0;">اسحب للمقارنة بين التصميم المعماري والتشطيب النهائي</h2>
+          </div>
+        </div>
+        <div class="compare-stage" data-compare data-cursor="اسحب" style="--split:52%;">
+          <img src="assets/images/prop-villa-cavrois.jpg" alt="قبل التجديد المعماري">
+          <div class="compare-after">
+            <img src="assets/images/hero-coastal-lobby.jpg" alt="بعد التشطيب بأتيليه ميدأرك">
+          </div>
+          <div class="compare-handle" aria-hidden="true"><div class="compare-knob">⇄</div></div>
+          <span class="compare-tag compare-tag--before">المساحة قبل التطوير</span>
+          <span class="compare-tag compare-tag--after">تشطيب أتيليه ميدأرك ٢٠٢٥</span>
+        </div>
+      </div>
+    </section>
     <section id="estimator" class="section section--tinted" data-reveal>
       <div class="container">
         <div class="stock stock--framed">
@@ -698,6 +745,15 @@ const PAGES = [
     </section>
     <section class="section section--paper">
       <div class="container">
+        <div id="portfolio-cat-rail" class="chip-group" style="margin-bottom:2rem;">
+          <button type="button" class="chip-btn is-selected" data-cat="all">جميع المشاريع (١٨)</button>
+          <button type="button" class="chip-btn" data-cat="sale">للبيع</button>
+          <button type="button" class="chip-btn" data-cat="rent">للإيجار</button>
+          <button type="button" class="chip-btn" data-cat="فلل وقصور">فلل وقصور</button>
+          <button type="button" class="chip-btn" data-cat="سكني بحري">سكني بحري</button>
+          <button type="button" class="chip-btn" data-cat="تجاري وإداري">تجاري وإداري</button>
+          <button type="button" class="chip-btn" data-cat="ساحلي ومصيفي">ساحلي ومصيفي</button>
+        </div>
         <div id="property-grid" class="grid-3" data-mode="all"></div>
       </div>
     </section>`,
@@ -799,6 +855,32 @@ const PAGES = [
       <div class="container">
         <div id="testimonials-grid" class="grid-3"></div>
       </div>
+    </section>
+    <section class="section section--tinted" data-reveal>
+      <div class="container">
+        <form id="review-form" class="stock stock--framed">
+          <span class="wall-label"><strong>شارك تجربتك</strong> · ADD YOUR REVIEW</span>
+          <h2 style="margin-top:0.5rem;">أضف رأيك حول تجربتك مع ميدأرك</h2>
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="field">
+              <label for="rev-name">الاسم *</label>
+              <input id="rev-name" type="text" required placeholder="مثال: م. خالد العطار">
+            </div>
+            <div class="field">
+              <label for="rev-project">اسم المشروع أو الحي</label>
+              <input id="rev-project" type="text" placeholder="مثال: فيلا كفر عبده / شقة ستانلي">
+            </div>
+          </div>
+          <div class="field" style="margin-top:1rem;">
+            <label for="rev-quote">رأيك وتجربتك *</label>
+            <textarea id="rev-quote" rows="3" required placeholder="اكتب انطباعك عن التصميم أو المعاينة أو التسليم..."></textarea>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-top:1.25rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn--ink">نشر الشهادة فوراً</button>
+            <span id="review-status" role="status" aria-live="polite" style="color:var(--color-accent);font-size:0.9rem;"></span>
+          </div>
+        </form>
+      </div>
     </section>`,
   },
   {
@@ -816,6 +898,15 @@ const PAGES = [
     </section>
     <section class="section section--paper">
       <div class="container">
+        <div id="journal-cat-rail" class="chip-group" style="margin-bottom:2rem;">
+          <button type="button" class="chip-btn is-selected" data-jcat="all">جميع المقالات</button>
+          <button type="button" class="chip-btn" data-jcat="سوق الإسكندرية ٢٠٢٥">سوق الإسكندرية ٢٠٢٥</button>
+          <button type="button" class="chip-btn" data-jcat="عمارة ساحلية">عمارة ساحلية</button>
+          <button type="button" class="chip-btn" data-jcat="تصميم داخلي">تصميم داخلي</button>
+          <button type="button" class="chip-btn" data-jcat="قوالب وميزانية">قوالب وميزانية</button>
+          <button type="button" class="chip-btn" data-jcat="استثمار وإيجار">استثمار وإيجار</button>
+          <button type="button" class="chip-btn" data-jcat="تراث سكندري">تراث سكندري</button>
+        </div>
         <div id="journal-grid" class="grid-3"></div>
       </div>
     </section>`,
